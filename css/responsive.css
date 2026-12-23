@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Responsive Breakpoints (Desktop, Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+/* Laptop / Smaller Desktop */
+@media (max-width: 1080px) {
+  .grid-3,
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet & Mobile Navigation */
+@media (max-width: 900px) {
+  .nav-toggle-label {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background-color: rgba(10, 10, 12, 0.98);
+    border-bottom: 1px solid var(--border-strong);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 1.5rem 1.5rem;
+    gap: 0.35rem;
+    transform: translateY(-16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  }
+
+  .nav-toggle:checked ~ .nav-links {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-toggle:checked + .nav-toggle-label .hamburger-lines {
+    background-color: transparent;
+  }
+
+  .nav-toggle:checked + .nav-toggle-label .hamburger-lines::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle:checked + .nav-toggle-label .hamburger-lines::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  .nav-link {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  .nav-link.active::after {
+    left: 0;
+    right: auto;
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: 3px;
+    height: auto;
+  }
+
+  .episode-grid,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .record-item {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .record-period {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-right: 0;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 1.15rem;
+  }
+
+  .hero {
+    min-height: 70vh;
+    padding-block: 4rem 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .poster-card {
+    flex: 0 0 245px;
+    min-height: 195px;
+  }
+
+  .poster-portrait {
+    flex: 0 0 185px;
+    min-height: 275px;
+  }
+
+  .poster-landscape {
+    flex: 0 0 285px;
+    min-height: 175px;
+  }
+
+  .poster-banner {
+    flex: 0 0 300px;
+    min-height: 215px;
+  }
+
+  .episode-rail-card {
+    flex: 0 0 240px;
+    min-height: 165px;
+  }
+
+  .editorial-card {
+    flex: 0 0 255px;
+    min-height: 175px;
+  }
+
+  .grid-3,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    padding-block: 2.5rem 1.85rem;
+  }
+
+  .page-section {
+    padding-block: 2.15rem;
+  }
+
+  .featured-project,
+  .narrative-box,
+  .panel {
+    padding: 1.2rem;
+  }
+}
